@@ -171,60 +171,50 @@ fun AppContent(modifier: Modifier = Modifier) {
             VistaInicioSesion(navController, modifier)
         }
 
-        composable("Entrenadores") {
+        composable("Categorias") {
             VistaFormulario(
                 navController,
                 modifier,
-                "Entrenadores",
+                "Categorías",
                 listOf(
-                    "Nombre Completo",
-                    "Precio",
-                    "Edad",
-                    "Club",
-                    "Selección"
+                    "Nombre"
                 )
             )
         }
 
-        composable("Jugadores") {
+        composable("Juegos") {
             VistaFormulario(
                 navController,
                 modifier,
-                "Jugadores",
+                "Juegos",
                 listOf(
                     "Nombre",
-                    "Posición",
-                    "Valor de Mercado",
-                    "Edad",
-                    "Club",
-                    "Selección"
+                    "Precio"
                 )
             )
         }
 
-        composable("Ligas") {
+        composable("Plataformas") {
             VistaFormulario(
                 navController,
                 modifier,
-                "Ligas",
+                "Plataformas",
+                listOf(
+                    "Nombre",
+                    "Fabricante",
+                    "Año de salida"
+                )
+            )
+        }
+        composable("Desarrolladoras") {
+            VistaFormulario(
+                navController,
+                modifier,
+                "Desarrolladoras",
                 listOf(
                     "Nombre",
                     "País",
-                    "División"
-                )
-            )
-        }
-
-        composable("Clubs") {
-            VistaFormulario(
-                navController,
-                modifier,
-                "Clubes",
-                listOf(
-                    "Nombre",
-                    "Estadio",
-                    "Año de Fundación",
-                    "Liga"
+                    "Fundación"
                 )
             )
         }
@@ -266,7 +256,7 @@ fun VistaMenu(
             verticalArrangement = Arrangement.Center
         ) {
             Text(
-                text = "Menu",
+                text = "Videojuegos",
                 fontSize = 36.sp,
                 fontWeight = FontWeight.Bold,
                 color = Color.White,
@@ -277,11 +267,10 @@ fun VistaMenu(
             )
 
             val opciones = listOf(
-                "Entrenadores" to "Entrenadores",
-                "Jugadores" to "Jugadores",
-                "Ligas" to "Ligas",
-                "Clubs" to "Clubs",
-                "Selecciones Nacionales" to "Selecciones"
+                "Categorías" to "Categorias",
+                "Juegos" to "Juegos",
+                "Plataformas" to "Plataformas",
+                "Desarrolladoras" to "Desarrolladoras"
             )
 
             opciones.forEach { (texto, ruta) ->
@@ -345,11 +334,12 @@ fun VistaFormulario(
         mutableStateListOf<List<String>>()
     }
     data class Opcion(val value: String, val label: String)
+
     val productoOpciones = listOf(
-        Opcion("1", "ligamx"),
-        Opcion("2", "laliga"),
-        Opcion("3", "bundesliga"),
-        Opcion("4", "premierleague")
+        Opcion("1", "Terror"),
+        Opcion("2", "Shooter"),
+        Opcion("3", "Aventura"),
+        Opcion("4", "RPG")
     )
     var productoExpandido by remember { mutableStateOf(false) }
     var producto by remember { mutableStateOf(productoOpciones[0]) }
@@ -441,41 +431,42 @@ fun VistaFormulario(
         ) {
             Text("Guardar")
         }
-        Text(text = "Producto:")
-        ExposedDropdownMenuBox(
-            expanded = productoExpandido,
-            onExpandedChange = { productoExpandido = !productoExpandido }
-        ) {
-            TextField(
-                value = producto.label,
-                onValueChange = {},
-                readOnly = true,
-                label = { Text("Selecciona una opción") },
-                trailingIcon = {
-                    ExposedDropdownMenuDefaults.TrailingIcon(expanded = productoExpandido)
-                },
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .menuAnchor()
-            )
-
-            DropdownMenu(
+        if (titulo == "Juegos") {
+            Text(text = "categoria:")
+            ExposedDropdownMenuBox(
                 expanded = productoExpandido,
-                onDismissRequest = { productoExpandido = false }
+                onExpandedChange = { productoExpandido = !productoExpandido }
             ) {
-                productoOpciones.forEach { opcion ->
-                    DropdownMenuItem(
-                        text = { Text(opcion.label) },
-                        onClick = {
-                            producto = opcion
-                            productoExpandido = false
-                        }
-                    )
+                TextField(
+                    value = producto.label,
+                    onValueChange = {},
+                    readOnly = true,
+                    label = { Text("Selecciona una opción") },
+                    trailingIcon = {
+                        ExposedDropdownMenuDefaults.TrailingIcon(expanded = productoExpandido)
+                    },
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .menuAnchor()
+                )
+
+                DropdownMenu(
+                    expanded = productoExpandido,
+                    onDismissRequest = { productoExpandido = false }
+                ) {
+                    productoOpciones.forEach { opcion ->
+                        DropdownMenuItem(
+                            text = { Text(opcion.label) },
+                            onClick = {
+                                producto = opcion
+                                productoExpandido = false
+                            }
+                        )
+                    }
                 }
             }
+            Spacer(modifier = Modifier.height(24.dp))
         }
-        Spacer(modifier = Modifier.height(24.dp))
-
         HorizontalDivider()
 
         Spacer(modifier = Modifier.height(16.dp))
