@@ -1217,7 +1217,7 @@ fun VistaDesarrolladoras(navController: NavHostController, modifier: Modifier) {
     @Composable
     fun VistaInicioSesion(navController: NavHostController, modifier: Modifier) {
         Image(
-            painter = painterResource(R.drawable.fondo_inicio),
+            painter = painterResource(R.drawable.fondito2),
             contentDescription = null,
             contentScale = ContentScale.Crop,
             modifier = Modifier.fillMaxSize()
